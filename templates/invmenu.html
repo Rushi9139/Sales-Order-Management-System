@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <title>Order Acceptnce Screen</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .header{
+            text-align: center;
+            background-color: orange;
+            margin: 0px;
+            padding: 0px;
+            padding-bottom: 27px;
+        }
+        #edit,#dele1{
+            background-color: orange;
+            text-align: center;
+            display: right;
+            margin-left: 1200px;
+            padding: 2px;
+            margin-top: 2px;
+
+        }
+        .container1,.container2,.container3{
+            display: inline-flex;
+            margin-left: 5px;
+        }
+        #cont1,#cont2,#cont3{
+            margin-left: 20px;
+        }
+        #addrmar{
+            margin-left: 5px;
+        }
+        input[type="text"],input[type="date"]{
+            block-size: 20px;
+        }
+        table{
+            padding: 1px;
+        }
+        #save,#res{
+            margin-left: 400px;
+            font-size: 20px;
+            padding: 5px;
+            background-color: #4caf50;
+            color: white;
+            border-radius: 5px;
+            
+        }
+        #generate-row{
+            font-size: 15px;
+            margin-top: 10px;
+            padding: 5px;
+            background-color: #4caf50;
+            color: white;
+            border-radius: 5px;
+        }
+
+        #header1{
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="">
+        <h1>PMT Machines PVT.LTD</h1>
+PO.Box 1108,Behind PCMC Building
+    "Pimpri-Chinchwad,Maharashtra."<br>
+    Pimpri,Pune-411018.
+    </div>
+    <button id="edit" onclick="modifyscreen()">EditRecord</button><br>
+    <button id="dele1" onclick="delescreen()">DeleteRecord</button>
+    <h2 id="header1">Invoice Entry-Addition</h2>
+    <form id="myform" action="/invmenu" method="POST">
+        <div class="container1">
+            <label for="invno">Invoice No&nbsp;:&nbsp;</label>
+            <input type="text" name="invno" id="invno" maxlength="10"  required><br>
+            <label for="invdate" id="cont1">Invoice Date&nbsp;:&nbsp;</label>
+            <input type="date" name="invdate" id="invdate" required><br>
+        </div><br><br>
+        <div class="container1">
+        <label for="oano">OrderAcceptance No&nbsp;:&nbsp;</label>
+        <input type="text" name="oano" id="oano" onfocusout="chkoa()" maxlength="10"  required><br>
+        <label for="oadate" id="cont1">OrderAcceptance Date&nbsp;:&nbsp;</label>
+        <input type="date" name="oadate" id="oadate" required><br>
+        </div><br><br>
+
+        <div class="container2">
+            <label for="custcode">CustomerCode&nbsp;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&nbsp;:&nbsp;</label>
+            <input type="text" name="custcode" id="custcode"  maxlength="5" onfocusout="getDetails()" required><br>
+            <label for="custname" id="cont2">CustomerName&nbsp;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&nbsp;:&nbsp;</label>
+            <input type="text" name="custname" id="custname" maxlength="30" required><br>
+        </div><br><br>
+
+        <label for="address" id="addrmar">Address&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&nbsp;&nbsp;:</label>
+        <input type="text" name="address1" id="address1" maxlength="50" required><br><br>
+        &emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;<input type="text" name="address2" id="address2" maxlength="50"><br><br>
+        &emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;<input type="text" name="address3" id="address3" maxlength="50"><br><br>
+
+        <div class="container3">
+            <label for="city">City&nbsp;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;:&nbsp;</label>
+            <input type="text" name="city" id="city" maxlength="20" required>
+            <label for="city" id="cont3">Pincode&nbsp;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&nbsp;&nbsp;:&nbsp;</label>
+            <input type="text" name="pincode" id="pincode" maxlength="12" required>
+        </div><br><br>
+
+        <label for="city">Reference No&nbsp;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;:&nbsp;</label>
+        <input type="text" name="refno" id="refno" maxlength="50" required><br><br>
+        <div>
+            <table border="1" id="mytable" style="width: 100%;">
+                <tr>
+                    <th style="size: 3px;">Sr.no</th>
+                    <th style="width: 18;">Part Number</th>
+                    <th style="width: 30;">Part Description</th>
+                    <th style="size: 3px;">Unit</th>
+                    <th style="size: 10;">Qty</th>
+                    <th style="size: 10;">InvQty</th>
+                    <th style="size: 10;">Rate</th>
+                    <th style="size: 5;">Discount</th>
+                    <th style="size: 10;">HSN Code</th>
+                    <th style="size: 5;">SGST</th>
+                    <th style="size: 5;">CGST</th>
+                </tr>
+                
+            </table>
+        </div>
+        <button id="generate-row" onclick="addRow()">AddRecord</button><br><br>
+        <button type="submit" name="save" id="save">Save</button>
+        <button type="reset" name="res" id="res">Reset</button>
+        <input type="hidden" name="amdv" id="amdv">
+       
+    </form> 
+    <script>
+        document.getElementById("invno").value='{{invno}}';
+        var stmstlist=[];
+        var excmstlist=[];
+        {%for i in range(0,stlist|length)%}
+	    var st_cd="{{stlist[i].st_cd}}";
+	    var vat_tax= "{{stlist[i].vat_tax}}";
+	    var description= "{{stlist[i].description}}";
+	    stmstlist.push({"st_cd":st_cd,"vat_tax":vat_tax,"description":description})
+	    {%endfor%}
+
+	    {%for i in range(0,excmslist|length)%}
+	    var excise_cd="{{excmslist[i].excise_cd}}";
+	    var ex_per= "{{excmslist[i].ex_per}}";
+	    var description= "{{excmslist[i].description}}";
+	    excmstlist.push({"excise_cd":excise_cd,"ex_per":ex_per,"description":description})
+	    {%endfor%}
+
+
+        document.getElementById("amdv").value="1";
+        function modifyscreen(){
+            document.getElementById("header1").innerHTML="OrderAcceptance-Modification";
+            document.getElementById("amdv").value="2";
+        }
+
+        function delescreen(){
+            document.getElementById("header1").innerHTML="OrderAcceptance-Deletion";
+            document.getElementById("amdv").value="3";
+        }
+            
+            function getDetails(){
+                var custcode=document.getElementById("custcode").value;
+                var amdv=document.getElementById("amdv").value;
+                $.ajax({
+                    url:'orderacceptance',
+                    data:{'custcode':custcode,'amdv':amdv},
+                    method:'POST',
+                    success:function(response){
+                        if((response=='Invalid Customer Code')){
+                            window.alert(response);
+                        }
+                        else{
+                            
+                            $("#custname").val(response.custname);
+                            $("#address1").val(response.address1);
+                            $("#address2").val(response.address2);
+                            $("#address3").val(response.address3);
+                            $("#city").val(response.city);
+                            $("#pincode").val(response.pincode);
+                            $("#refno").val(response.refno);
+                            
+
+                        }
+
+                    }
+
+                });
+
+            }
+            /*document.getElementById("myform").addEventListener('submit',function(event){
+                event.preventDefault();
+            });*/
+
+            var i=1
+        function addRow(){
+            console.log("Helo")
+            var excval="0", vatval="0";
+            var table=document.getElementById("mytable");
+            var nrows=mytable.rows.length;
+
+            var row=table.insertRow(i);
+            row.id=nrows;
+
+            var cell1=row.insertCell(0);
+            var cell2=row.insertCell(1);
+            var cell3=row.insertCell(2);
+            var cell4=row.insertCell(3);
+            var cell5=row.insertCell(4);
+            var cell6=row.insertCell(5);
+            var cell7=row.insertCell(6);
+            var cell8=row.insertCell(7);
+            var cell9=row.insertCell(8);
+            var cell10=row.insertCell(9);
+            var cell11=row.insertCell(10);
+                
+
+
+            var data1="<input type='text'  name='sr_no"+i+"' id='sr_no"+i+"' onfocusout='check()' style='width:70px;' readonly >";
+            var data2="<input type='text' name='part_no"+i+"' id='part_no"+i+"' onfocusout='validatePart("+i+")' maxlength='18' style='size:18;' readonly>";
+            var data3="<input  name='part_desc"+i+"' id='part_desc"+i+"' style='size:30;' onkeyup='wrapText("+i+")' onfocusout='enterSpaces("+i+")' readonly >"
+            var data4="<input type='text' name='unit"+i+"' id='unit"+i+"' style='width:100px;' readonly>";
+            var data5="<input type='number'  id='qty"+i+"' name='qty"+i+"' max='99999999.99' min='0' step='0.01' style='width:120px' readonly>";
+            var data6="<input type='number' name='invqty"+i+"' id='invqty"+i+"' onfocusout='chkqty("+i+")'>";
+            var data7="<input type='number'  name='rate"+i+"' id='rate"+i+"' max='99999999.99' min='0' step='0.01' style='width:100px;' readonly>";
+            var data8="<input type='number'  name='discount"+i+"' id='discount"+i+"' max='999.99' min='0' step='0.01' style='width:100px;' value='0' readonly>";
+            var data9="<input type='text'  name='hsn_cd"+i+"' id='hsn_cd"+i+"'  style='width:100px;' readonly>";
+            var data10="<select  name='excise_cd"+i+"' id='excise_cd"+i+"' onchange='getExper("+i+")' required style='width:100px;'><option value='0'></option></select><input type='hidden'  name='ex_per"+i+"' id='ex_per"+i+"'>";
+		    var data11="<select name='st_cd"+i+"' id='st_cd"+i+"' onchange='getVattax("+i+")' required style='width:100px;'><option value='0'></option></select><input type='hidden' name='vat_tax"+i+"' id='vat_tax"+i+"'>";
+		
+
+
+                
+        
+
+            cell1.innerHTML=data1;
+            cell2.innerHTML=data2;
+            cell3.innerHTML=data3;
+            cell4.innerHTML=data4;
+            cell5.innerHTML=data5;
+            cell6.innerHTML=data6;
+            cell7.innerHTML=data7;
+            cell8.innerHTML=data8;
+            cell9.innerHTML=data9;
+            cell10.innerHTML=data10;
+            cell11.innerHTML=data11; 
+    
+
+
+            var select1=document.getElementById("st_cd"+i);
+            var select2=document.getElementById("excise_cd"+i);
+
+            for (var p = 0; p < stmstlist.length; p++) { 
+                var el = document.createElement("option"); 
+                el.textContent = stmstlist[p].description+"  "+stmstlist[p].vat_tax; 
+                el.value = stmstlist[p].st_cd; 
+                select1.appendChild(el); 
+            } 
+
+            for (var p = 0; p < excmstlist.length; p++) { 
+                var el = document.createElement("option"); 
+                el.textContent = excmstlist[p].ex_per+"  "+excmstlist[p].description; 
+                el.value = excmstlist[p].excise_cd; 
+                select2.appendChild(el); 
+            } 
+
+            /*if(i>1){
+                var tempi=parseInt(i)-1;
+                excval=document.getElementById("excise_cd"+tempi).value;
+                vatval=document.getElementById("st_cd"+tempi).value;
+                $("#excise_cd"+i).val(excval);
+                $("#st_cd"+i).val(vatval);
+                getExper(i);
+                getVattax(i);
+
+            }*/
+            i=i+1;
+        }
+
+        function check()
+        {
+
+            var rows=i-1;
+            for(var p=1;p<=rows-1;p++){
+	            var prev=document.getElementById("sr_no"+p).value;
+	            for(var q=p+1;q<=rows;q++){
+		            var next=document.getElementById("sr_no"+q).value;
+		            if(prev!=""&& next!=""){
+			            if(prev==next){
+				            alert("Please Enter a Unique Sr No.")
+				            document.getElementById("sr_no"+q).value="";
+			}
+
+		}
+	}
+}
+}
+
+
+
+
+function chkqty(temp){
+	var invqty=document.getElementById("invqty"+temp).value;
+	var qty=document.getElementById("qty"+temp).value;
+    parseInt(invqty);
+    parseInt(qty);
+    var a=parseInt(invqty);
+    var b=parseInt(qty);
+
+    console.log(a);
+    console.log(b);
+    console.log(typeof(a));
+    console.log(typeof(b));
+
+    if(a>b)
+    {
+        alert("Wong Input");
+    }
+
+}
+
+function getExper(temp){
+
+var excise_cd=document.getElementById("excise_cd"+temp).value;
+for(var p=0;p<excmstlist.length;p++){
+    if(excise_cd==excmstlist[p].excise_cd){
+        $("#ex_per"+temp).val(excmstlist[p].ex_per);
+        break;
+    }
+    else{
+        $("#ex_per"+temp).val("0");
+    }
+}
+}
+
+function getVattax(temp){
+
+var st_cd=document.getElementById("st_cd"+temp).value;
+
+for(var p=0;p<stmstlist.length;p++){
+    if(st_cd==stmstlist[p].st_cd){
+        $("#vat_tax"+temp).val(stmstlist[p].vat_tax);
+        break;
+    }
+    else{
+        $("#vat_tax"+temp).val("0");
+    }
+}
+
+}
+
+function chkoa(){
+    var oano=document.getElementById("oano").value;
+    var amdv=document.getElementById("amdv").value;
+    console.log(amdv);
+    if(amdv="1"){
+        $.ajax({
+			url:"invmenu",
+			data:{"oano":oano,"amdv":amdv},
+			type:"POST",
+			success:function(response){
+				if(response=='Order Does not Exist'){
+                   
+					alert(response);
+                
+					$("#oano"+temp).val("");
+				}
+				else{
+                    var oahdrlist=[];
+                    var oadtlist=[];
+                
+                    oahdrlist=response[0];
+                    console.log(oahdrlist);
+                    console.log(oahdrlist[0].custcode);
+                    oadtlist=response[1];
+                    var dateObject=new Date(oahdrlist[0].oadate);
+                    var year=dateObject.getFullYear();
+                    var month = ("0" + (dateObject.getMonth() + 1)).slice(-2); 
+                    var day = ("0" + dateObject.getDate()).slice(-2);
+                    var formattedDate = year + "-" + month + "-" + day;
+                    console.log(formattedDate);
+                    $("#oadate").val(formattedDate);
+					$("#custcode").val(oahdrlist[0].custcode);
+                    $("#custname").val(oahdrlist[0].custname);
+                    $("#address1").val(oahdrlist[0].address1);
+                    $("#address2").val(oahdrlist[0].address2);
+                    $("#address3").val(oahdrlist[0].address3);
+                    $("#city").val(oahdrlist[0].city);
+                    $("#pincode").val(oahdrlist[0].pincode);
+                    $("#refno").val(oahdrlist[0].refno);
+
+                    for(var p=0;p<oadtlist.length;p++){
+                        addRow();
+                        i=i-1;
+                        $("#sr_no"+i).val(oadtlist[p].sr_no);
+                        $("#part_no"+i).val(oadtlist[p].part_no);
+                        $("#part_no"+i).prop("readonly",true);
+                        $("#part_desc"+i).val(oadtlist[p].part_desc);
+                        $("#qty"+i).val(oadtlist[p].qty);
+                        $("#unit"+i).val(oadtlist[p].unit);
+                        $("#rate"+i).val(oadtlist[p].rate);
+                        $("#discount"+i).val(oadtlist[p].discount);
+                        $("#hsn_cd"+i).val(oadtlist[p].hsn_cd);
+                        $("#excise_cd"+i).val(oadtlist[p].ex_cd);
+                        $("#st_cd"+i).val(oadtlist[p].st_cd);
+					    i=i+1;
+				    }
+
+
+				}
+			},
+			error: function(error){
+				alert(error);
+			}
+
+		});
+	
+
+    }
+}
+
+
+            
+    </script>
+</body>
+</html>

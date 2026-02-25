@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreateCustomer</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <style>
+        .header{
+            text-align: center;
+            background-color: orange;
+            margin: 0px;
+            padding: 0px;
+            padding-bottom: 27px;
+        }
+        .custcode{
+            margin-left: 5px;
+            padding-top: 10px;
+        }
+        .custname{
+            margin-left: 5px;
+            padding-top: 5px;
+        }
+
+        *{
+            padding: 0;
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            overflow-x: hidden;
+        }
+        img{
+            float: left;
+            height: 100px;
+            width: 100px;
+        }
+        #createorder{
+            text-align: center;
+            margin-top: 50px;
+        }
+        .form-container{
+            border: 1px solid black;
+            width: 75%;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 20px;
+            margin-top: 10px;
+            padding: 10px;
+        }
+        .container1{
+            display: inline-flex;
+            padding: 15px;
+            
+        }
+        #FirstName{
+            margin-left: 20px;
+        }
+        .container2{
+            display: inline-flex;
+            padding: 15px;
+            
+        }
+       
+        .container3{
+            display: inline-flex;
+            /*padding: 15px;*/
+            
+        }
+       
+        .container5{
+            display: inline-flex;
+            
+        }
+        #City{
+            margin-left: 20px;
+        }
+        .container6{
+            display: inline-flex;
+         
+            
+        }
+        
+        .container7{
+            display: inline-flex;
+          
+            
+        }
+        
+        .button-group{
+            margin-top: 5px;
+            display: inline-flex;
+            margin-left: 350px;
+            size: 10px;
+            margin-bottom: 10px;
+           
+        }
+        #res,#sub,#nodele,#dele{
+            margin-left: 18px;
+            padding: 8px;
+            background-color: #4caf50;
+            color: white;
+            border-radius: 8px;
+        }
+       
+        
+        
+        #edit,#dele1{
+            background-color: orange;
+            text-align: center;
+            display: right;
+            margin-left: 1200px;
+            padding: 2px;
+            margin-top: 2px;
+
+        }
+        #dele{
+            margin-top: 1px;
+        }
+        .addr{
+            margin-left: 5px;
+        }
+        .state{
+            margin-left: 5px;
+        }
+        .pincode{
+            margin-left: 120px;
+        }
+        #phone1{
+            margin-left: 30px;
+        }
+        input[type="text"]{
+            font-size: large;
+            
+        }
+        #hhead{
+            text-align: center;
+        }
+       
+
+    </style>
+</head>
+<body>
+    <div class="header">
+        
+        <h1>PMT Machines PVT.LTD</h1>
+PO.Box 1108,Behind PCMC Building
+    "Pimpri-Chinchwad,Maharashtra."<br>
+    Pimpri,Pune-411018.
+    </div>
+    <button id="edit" onclick="modifyscreen()">EditRecord</button><br>
+    <button id="dele1" onclick="deletescreen()">DeleteRecord</button>
+
+    <h1 id="hhead">CustomerMaster-Addtion</h1>
+    <div class="form-container">
+    <form action="/custmast"  method="post">
+
+        
+        <label for="custcode" class="custcode">CustomerCode&nbsp;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&nbsp;&nbsp;:</label>
+        <input type="text" name="custcode" id="custcode" maxlength="5" onfocusout="getData()" required><br><br>
+        <label for="custname"  class="custname">CustomerName&nbsp;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&nbsp;&nbsp;:</label>
+        <input type="text" name="custname" id="custname" maxlength="30"  required><br><br>
+       
+
+        <div class="addr">
+        <label for="address1">Address1&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&nbsp;&nbsp;&nbsp;:</label>
+        <input type="text" name="address1" id="address1" maxlength="30" required><br><br>
+        <label for="address2">&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:</label>
+        <input type="text" name="address2" id="address2" maxlength="30" required><br><br>
+        <label for="address3" >&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:</label>
+        <input type="text" name="address3" id="address3" maxlength="30" required><br><br>
+        </div>
+
+        <label for="State" class="state">State&emsp;&emsp;&nbsp;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&nbsp;&nbsp;:&nbsp;</label>
+        <input type="text" name="state" id="state" maxlength="20" required><br><br>
+       
+        
+        <div class="container3">
+        <label for="city">City&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&nbsp;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&nbsp;&nbsp;:&nbsp;</label>
+        <input type="text" name="city" id="city" maxlength="20" required>
+        <label for="pincode" class="pincode">Pincode&emsp13;&emsp13;&emsp13;&nbsp;:&nbsp;</label>
+        <input type="text" name="pincode" id="pincode" maxlength="20" required>   
+        </div><br><br>
+
+        <div class="container5">
+        <label for="con_per1">ContactPerson1&nbsp;&emsp13;&emsp13;&emsp13;&emsp13;&nbsp;&nbsp;:&nbsp;</label>
+        <input type="text" name="con_per1" id="con_per1" maxlength="30" required><br>
+        <label for="phone1" >&nbsp;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&nbsp;PhoneNo1:&nbsp;</label>
+        <input type="text" name="phone1" id="phone1" maxlength="15" required><br>
+        </div><br><br>
+
+        <div class="container6">
+        <label for="con_per2">ContactPerson2&nbsp;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&nbsp;:&nbsp;</label>
+        <input type="text" name="con_per2" id="con_per2" maxlength="30" required><br>
+        <label for="phone2"  required>&nbsp;&emsp13;&emsp13;&emsp13;&nbsp;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&nbsp;PhoneNo2&nbsp;:&emsp13;&nbsp;</label>
+        <input type="text" name="phone2" id="phone2" maxlength="15"><br>
+        </div><br><br>
+        
+        <div class="container6">
+        <label for="email_id">Email_id&nbsp;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&nbsp;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&nbsp;:&nbsp;&nbsp;</label>
+        <input type="text" name="email_id" id="email_id" maxlength="50" required><br>
+       
+        </div><br><br>
+        
+        <div class="container7">
+            <label for="panno">PAN No&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&nbsp;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&nbsp;:&nbsp;</label>
+            <input type="text" name="panno" id="panno" maxlength="20" required><br>    
+        <label for="gst">&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;GST No&nbsp;&emsp13;&emsp13;&emsp13;&nbsp;:&nbsp;</label>
+        <input type="text" name="gst" id="gst" maxlength="20" required><br>
+        </div><br><br>
+
+        <div class="button-group">
+        <input type="submit" name="sub" id="sub">
+        <input type="reset" name="res" id="res"><br>
+        <button type="submit" name="dele" id="dele">Delete</button><br>
+        <button type="reset" name="nodele"  id="nodele">NoDelete</button>
+        </div>
+        <input type="hidden" name="amdv" id="amdv">
+    </form>
+    </div>
+
+    <script type="text/javascript">
+        document.getElementById("amdv").value="1";
+        $("#nodele").hide();
+        $("#dele").hide();
+
+        function modifyscreen(){
+            console.log("hh");
+            document.getElementById("hhead").innerHTML="CustomerMaster-Modification";
+            document.getElementById("amdv").value="2";
+        }
+        function deletescreen(){
+            document.getElementById("hhead").innerHTML="CustomerMaster-Deletion";
+            document.getElementById("amdv").value="3";
+        }
+
+
+        function getData(){
+            
+            
+            var custcode=document.getElementById("custcode").value;
+            var amdv=document.getElementById("amdv").value;
+            console.log(amdv);
+            
+            $.ajax({
+                url:'custmast',
+                method:'POST',
+                data: {'custcode':custcode,'amdv':amdv},
+                success:function(response){
+                    if((response=="Customer Code Already Exist" || response=="Customer Code Does Not Exist"))
+                    {
+                        window.alert(response);
+                    }
+                    else{
+                        console.log(response);
+                        $("#custname").val(response.custname);
+                        $("#address1").val(response.address1);
+                        $("#address2").val(response.address2);
+                        $("#address3").val(response.address3);
+                        $("#state").val(response.state);
+                        $("#city").val(response.city);
+                        $("#pincode").val(response.pincode);
+                        $("#con_per1").val(response.con_per1);
+                        $("#phone1").val(response.phone1);
+                        $("#con_per2").val(response.con_per2);
+                        $("#phone2").val(response.phone2);
+                        $("#email_id").val(response.email_id);
+                        $("#panno").val(response.panno);
+                        $("#gst").val(response.gst);
+
+            
+
+                    }
+                },
+                error:function(error){
+                    alert(error);
+                }
+            });
+        }
+    </script>
+
+    
+</body>
+</html>

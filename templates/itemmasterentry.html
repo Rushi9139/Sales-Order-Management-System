@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <title>Item Master Enrty Screen</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            overflow-x: hidden;
+        }
+        .header{
+            text-align: center;
+            background-color: orange;
+            margin: 0px;
+            padding: 0px;
+            padding-bottom: 27px;
+        }
+        #edit,#dele1{
+            background-color: orange;
+            text-align: center;
+            display: right;
+            margin-left: 1200px;
+            padding: 2px;
+            margin-top: 2px;
+
+        }
+        #itemorder{
+            text-align: center;
+            margin-top: 50px;
+        }
+        .form-container{
+            border: 1px solid black;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 10px;
+            font-size: 25px;
+        }
+        .button-container{
+            margin-left: 150px;
+        }
+        label{
+            padding-top: 10px;
+
+        }
+        #partno,#desc,#parttype,#unit,#rate,#hsn_code{
+            margin-top: 5px;
+        }
+        input[type="submit"],input[type="reset"]{
+            font-size: 20px;
+            background-color: #4caf50;
+            color: whitesmoke;
+            padding: 5px;
+            border-radius: 5px;
+        }
+        input[type="text"],input[type="number"]{
+            font-size: large;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>PMT Machines PVT.LTD</h1>
+PO.Box 1108,Behind PCMC Building
+    "Pimpri-Chinchwad,Maharashtra."<br>
+    Pimpri,Pune-411018.
+    </div>
+    <button id="edit" onclick="editfunc()">EditRecord</button><br>
+    <button id="dele1" onclick="delefunc()">DeleteRecord</button>
+    <h1 id="itemorder">ItemMaster-Addtion</h1>
+    <div class="form-container">
+        <form action="/itemmaster" method="post">
+            <label for="partno">Part No&emsp13;&nbsp;&emsp13;&emsp13;&emsp13;&nbsp;:</label>
+            <input type="text" name="partno" id="partno" maxlength="18" onfocusout="getData()" required><br>
+            <label for="desc">Description&nbsp;:</label>
+            <input type="text" name="desc" id="desc" maxlength="100" required><br>
+            <label for="parttype">Part Type&emsp13;&emsp13;&emsp13;:</label>
+            <input type="text" name="parttype" id="parttype" maxlength="1" required>[A/M/P]<br>
+            <label for="unit">Unit&nbsp;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&nbsp;&nbsp;&nbsp;:</label>
+            <input type="text" name="unit" id="unit" maxlength="5" required><br>
+            <label for="rate">Rate&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&emsp13;&nbsp;&nbsp;:</label>
+            <input type="number" name="rate" id="rate" required><br>
+            <label for="hsn_code">HSN Code&emsp13;&nbsp;:</label>
+            <input type="text" name="hsn_code" id="hsn_code" required><br><br>
+            <div class="button-container">
+                <input type="submit" name="sub" id="sub">
+                <input type="reset" name="discard" id="discard">
+                <input type="hidden" name="amdv" id="amdv">
+            </div>
+        </form>
+    </div>
+    <script>
+        document.getElementById("amdv").value="1";
+        function editfunc(){
+            document.getElementById("itemorder").innerHTML="ItemMaster-Modification";
+            document.getElementById("amdv").value="2";
+        }
+        function delefunc(){
+            document.getElementById("itemorder").innerHTML="ItemMaster-Deletion";
+            document.getElementById("amdv").value="3";
+        }
+        function getData()
+        {
+            var partno=document.getElementById("partno").value;
+            console.log(partno);
+            var amdv=document.getElementById("amdv").value;
+
+            $.ajax({
+                url:'itemmaster',
+                method:'POST',
+                data: {'partno':partno,'amdv':amdv},
+                success:function(response){
+                    if((response=="Part Number Already Exist" || response=="Part Number Does Not Exist"))
+                    {
+                        window.alert(response);
+                    }
+                    else{
+                        console.log(response);
+                        $("#desc").val(response.desc);
+                        $("#parttype").val(response.parttype);
+                        $("#unit").val(response.unit);
+                        $("#rate").val(response.rate);
+                        $("#hsn_code").val(response.hsn_code);
+                        
+            
+
+                    }
+                },
+                error:function(error){
+                    alert(error);
+                }
+            });
+        }
+
+
+
+    </script>
+    
+</body>
+</html>
